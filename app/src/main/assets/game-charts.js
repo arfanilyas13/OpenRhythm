@@ -1,0 +1,1 @@
+const gameCharts = Object.freeze({});

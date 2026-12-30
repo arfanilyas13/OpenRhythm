@@ -1,0 +1,72 @@
+<!doctype html><html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#090e18">
+<title>OpenRhythm / Home</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="home">
+<header><div class="brand"><img src="volt.svg" alt="">OPEN<span>RHYTHM</span></div><button data-act="help" class="circle" aria-label="Panduan" data-icon="help"></button></header>
+<main>
+<div class="start">
+<div class="art"><img src="guitar.svg" alt=""></div>
+<div class="intro">
+<div class="kicker">OPEN SOURCE <i></i> CHART EDITOR</div>
+<h1>Mulai dari WAV gitar</h1>
+<p>Deteksi petikan otomatis, lalu sesuaikan not sambil dengarkan gitarnya.</p>
+<button data-act="open" class="big gold" data-icon="wave">Buka WAV gitar</button>
+<button data-act="import" class="big slate" data-icon="folder">Impor chart JSON</button>
+</div>
+</div>
+<section class="recents"><h2>Proyek terakhir</h2><div id="recentList"></div></section>
+</main>
+</section>
+<section id="editor" hidden>
+<header class="ehead">
+<button data-act="home" data-icon="back" aria-label="Beranda"></button>
+<button class="track" data-act="project"><strong id="trackTitle"></strong><small id="trackInfo"></small></button>
+<button data-act="undo" aria-label="Urungkan" data-icon="undo" id="undo"></button>
+<button data-act="redo" aria-label="Ulangi" data-icon="redo" id="redo"></button>
+<button data-act="export" data-icon="export" class="gold" id="export">Ekspor</button>
+<button data-act="project" aria-label="Pengaturan proyek" data-icon="more"></button>
+</header>
+<div class="overview"><canvas id="overview" aria-label="Seluruh gelombang WAV, sentuh untuk pindah waktu"></canvas></div>
+<nav id="tools">
+<div class="segments" id="modes">
+<button data-mode="move" data-icon="move">Geser</button>
+<button data-mode="add" data-icon="add">Tambah</button>
+<button data-mode="erase" data-icon="erase">Hapus</button>
+<button data-mode="rec" data-icon="record">Rekam</button>
+</div>
+<div class="spacer"></div>
+<button id="snap" data-act="snap" aria-label="Kunci ketukan" data-icon="grid"><span>Bebas</span></button>
+<button data-act="out" aria-label="Perkecil" data-icon="out"></button>
+<button data-act="in" aria-label="Perbesar" data-icon="in"></button>
+</nav>
+<div id="board"><canvas id="timeline" aria-label="Editor not lima jalur"></canvas>
+<div id="missing" hidden><button class="gold" data-act="link" data-icon="link">Tautkan WAV gitar</button></div></div>
+<div id="inspect"></div>
+<footer>
+<div class="times"><button data-act="time" id="clock"></button><span>/</span><span id="duration"></span><div class="spacer"></div><span id="performance"></span><button data-act="scan" class="auto" data-icon="sliders">Pindai ulang</button></div>
+<div class="transport">
+<button data-act="speed" id="rate">1×</button>
+<button data-act="prev" data-icon="prev" aria-label="Not sebelumnya"></button>
+<button data-act="rewind" data-icon="rew" aria-label="Mundur 2 detik"></button>
+<button data-act="play" class="gold" id="play" aria-label="Putar"></button>
+<button data-act="forward" data-icon="fwd" aria-label="Maju 2 detik"></button>
+<button data-act="next" data-icon="next" aria-label="Not berikutnya"></button>
+<button data-act="loop" data-icon="loop" id="loop"><span>A–B</span></button>
+</div>
+</footer>
+</section>
+<div id="overlay" hidden><div id="sheet" role="dialog" aria-modal="true"></div></div>
+<div id="busy" hidden><div><img src="volt.svg" alt=""><h2 id="job"></h2><p id="jobName"></p><progress id="meter" max="100" value="1"></progress><span id="percentage">1%</span><button data-act="cancel" class="slate">Batalkan</button></div></div>
+<div role="status" id="toast" hidden></div>
+<input id="wav" type="file" accept=".wav,audio/wav,audio/x-wav" hidden>
+<input id="json" type="file" accept=".json,application/json" hidden>
+<script src="game-charts.js"></script><script src="chart.js"></script><script src="engine.js"></script>
+<script src="media.js"></script><script src="icons.js"></script>
+<script src="app.js"></script><script src="timeline.js"></script>
+</body></html>
